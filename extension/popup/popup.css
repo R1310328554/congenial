@@ -1,0 +1,141 @@
+:root {
+  --bg: #f4fafb;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: rgba(15, 23, 42, 0.1);
+  --accent: #0e7490;
+  --accent-deep: #155e75;
+  --warn: #b45309;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 320px;
+  font: 13px/1.45 "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(120% 80% at 0% 0%, rgba(14, 116, 144, 0.12), transparent 55%),
+    linear-gradient(180deg, #f8fafc, var(--bg));
+}
+
+header {
+  padding: 14px 14px 8px;
+}
+
+.brand {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+h1 {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.brand p {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+main {
+  padding: 4px 14px 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.field,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.field {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.field span,
+.row span {
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  font: inherit;
+}
+
+.switch input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #f1f5f9;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button.primary:hover {
+  background: var(--accent-deep);
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.hint.warn {
+  color: var(--warn);
+}
+
+footer {
+  padding: 8px 14px 14px;
+  border-top: 1px solid var(--line);
+}
+
+footer a {
+  color: var(--accent-deep);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}

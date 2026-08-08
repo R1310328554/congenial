@@ -1,0 +1,281 @@
+/* 观点真伪助手 — 页面标注与面板样式 */
+
+.vfa-highlight {
+  border-radius: 2px;
+  padding: 0 1px;
+  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  cursor: help;
+}
+
+.vfa-key,
+.vfa-true {
+  color: #b91c1c !important;
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 2px !important;
+  background: rgba(254, 226, 226, 0.55);
+}
+
+.vfa-false {
+  color: #6b7280 !important;
+  text-decoration: line-through !important;
+  text-decoration-thickness: 2px !important;
+  opacity: 0.78;
+  background: rgba(229, 231, 235, 0.45);
+}
+
+.vfa-uncertain {
+  color: #92400e !important;
+  text-decoration: underline dotted #d97706 !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 2px !important;
+  background: rgba(254, 243, 199, 0.45);
+}
+
+.vfa-junk {
+  opacity: 0.35;
+  filter: grayscale(0.4);
+  text-decoration: line-through solid rgba(107, 114, 128, 0.7) !important;
+}
+
+.vfa-junk-hidden {
+  display: none !important;
+}
+
+.vfa-hover-target {
+  outline: 2px dashed rgba(14, 116, 144, 0.55) !important;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+#vfa-root {
+  all: initial;
+  position: fixed;
+  z-index: 2147483646;
+  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+#vfa-root * {
+  box-sizing: border-box;
+}
+
+.vfa-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #0e7490, #155e75);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vfa-fab:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+}
+
+.vfa-fab.is-busy {
+  animation: vfa-pulse 1s ease-in-out infinite;
+}
+
+@keyframes vfa-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+.vfa-panel {
+  position: fixed;
+  right: 20px;
+  bottom: 80px;
+  width: min(380px, calc(100vw - 24px));
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef6f8 100%);
+  border: 1px solid rgba(14, 116, 144, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.18);
+  padding: 14px 14px 12px;
+  display: none;
+}
+
+.vfa-panel.is-open {
+  display: block;
+  animation: vfa-slide-in 0.22s ease;
+}
+
+@keyframes vfa-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vfa-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vfa-panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #155e75;
+  letter-spacing: 0.02em;
+}
+
+.vfa-panel-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.vfa-btn {
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  background: #fff;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 5px 9px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.vfa-btn:hover {
+  background: #f1f5f9;
+}
+
+.vfa-btn.primary {
+  background: #0e7490;
+  border-color: #0e7490;
+  color: #fff;
+}
+
+.vfa-btn.primary:hover {
+  background: #155e75;
+}
+
+.vfa-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.vfa-badge.high { background: #d1fae5; color: #065f46; }
+.vfa-badge.medium { background: #fef3c7; color: #92400e; }
+.vfa-badge.low { background: #fee2e2; color: #991b1b; }
+.vfa-badge.mixed { background: #e0e7ff; color: #3730a3; }
+
+.vfa-summary {
+  white-space: pre-wrap;
+  margin: 0 0 10px;
+  color: #1e293b;
+}
+
+.vfa-section-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 10px 0 6px;
+}
+
+.vfa-list {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.vfa-list li {
+  margin-bottom: 4px;
+}
+
+.vfa-seg {
+  border-left: 3px solid #94a3b8;
+  padding: 6px 8px;
+  margin: 6px 0;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 0 8px 8px 0;
+}
+
+.vfa-seg.key,
+.vfa-seg.true { border-left-color: #dc2626; }
+.vfa-seg.false { border-left-color: #6b7280; }
+.vfa-seg.junk { border-left-color: #9ca3af; }
+.vfa-seg.uncertain { border-left-color: #d97706; }
+
+.vfa-seg-meta {
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.vfa-seg-text {
+  font-size: 12px;
+  color: #334155;
+}
+
+.vfa-seg-reason {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.vfa-status {
+  font-size: 12px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+.vfa-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 8px;
+  white-space: pre-wrap;
+}
+
+.vfa-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.vfa-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.vfa-legend .l-key::before { background: #dc2626; }
+.vfa-legend .l-false::before { background: #6b7280; }
+.vfa-legend .l-junk::before { background: #9ca3af; }
+.vfa-legend .l-uncertain::before { background: #d97706; }

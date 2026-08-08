@@ -1,0 +1,162 @@
+:root {
+  --ink: #0f172a;
+  --muted: #64748b;
+  --line: rgba(15, 23, 42, 0.1);
+  --accent: #0e7490;
+  --accent-deep: #155e75;
+  --bg: #f5fafb;
+  --card: rgba(255, 255, 255, 0.82);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font: 14px/1.55 "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(900px 420px at 10% -10%, rgba(14, 116, 144, 0.18), transparent 60%),
+    radial-gradient(700px 360px at 100% 0%, rgba(180, 83, 9, 0.08), transparent 55%),
+    linear-gradient(180deg, #f8fafc, var(--bg));
+}
+
+.page {
+  width: min(760px, calc(100% - 32px));
+  margin: 28px auto 48px;
+}
+
+.hero {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: 0.01em;
+}
+
+.hero p {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+  backdrop-filter: blur(6px);
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  color: var(--accent-deep);
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+label > span {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+}
+
+label.inline {
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="url"],
+input[type="number"],
+select {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  background: #fff;
+}
+
+input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+}
+
+.tips {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+code {
+  background: #eef2f7;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+button:hover {
+  filter: brightness(0.98);
+}
+
+.msg {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.msg.ok {
+  color: #047857;
+}
+
+.msg.err {
+  color: #b91c1c;
+}
+
+.roadmap ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #334155;
+}
+
+.roadmap li {
+  margin-bottom: 6px;
+}

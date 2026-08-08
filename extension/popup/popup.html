@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>观点真伪助手</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="../icons/icon32.png" alt="" width="24" height="24" />
+        <div>
+          <h1>观点真伪助手</h1>
+          <p>AI 抓重点 · 标真伪 · 滤垃圾</p>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <label class="row switch">
+        <span>启用插件</span>
+        <input type="checkbox" id="enabled" />
+      </label>
+
+      <label class="field">
+        <span>分析范围</span>
+        <select id="scope">
+          <option value="hover">鼠标指向段落</option>
+          <option value="page">整个网页正文</option>
+          <option value="selection">仅选中文本</option>
+        </select>
+      </label>
+
+      <label class="row switch">
+        <span>悬停自动分析</span>
+        <input type="checkbox" id="autoAnalyzeOnHover" />
+      </label>
+
+      <div class="actions">
+        <button id="analyzeBtn" class="primary" type="button">分析当前页</button>
+        <button id="clearBtn" type="button">清除标注</button>
+      </div>
+
+      <p class="hint">
+        快捷键：Alt+Shift+A 分析 · Alt+Shift+C 清除 · Alt+Shift+P 面板
+      </p>
+      <p class="hint warn" id="apiHint" hidden>尚未配置 API Key，请先打开设置。</p>
+    </main>
+
+    <footer>
+      <a href="#" id="openOptions">打开设置</a>
+    </footer>
+
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>
