@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>观点真伪助手 · 本地演示页</title>
+    <style>
+      :root {
+        --ink: #14212b;
+        --muted: #5b6b76;
+        --accent: #0e7490;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.7 "Source Han Sans SC", "Noto Sans SC", "PingFang SC", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(800px 360px at 20% -10%, rgba(14, 116, 144, 0.14), transparent 60%),
+          #f7fafb;
+      }
+      main {
+        width: min(720px, calc(100% - 32px));
+        margin: 40px auto 80px;
+      }
+      h1 {
+        font-size: 32px;
+        margin: 0 0 8px;
+        color: var(--accent);
+      }
+      .lead {
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      article p {
+        margin: 0 0 16px;
+      }
+      .note {
+        border-left: 3px solid var(--accent);
+        padding: 8px 12px;
+        background: rgba(14, 116, 144, 0.06);
+        color: var(--muted);
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>本地演示：混杂观点文本</h1>
+      <p class="lead">
+        加载扩展后打开本页。将分析范围设为「鼠标指向段落」或「整页」，配置 API 后按
+        Alt+Shift+A 分析。
+      </p>
+      <article>
+        <p>
+          地球围绕太阳公转，公转周期约为 365.25 天。这一结论建立在长期天文观测与力学模型之上，属于中学科学共识。
+        </p>
+        <p>
+          有人声称：只要每天喝两勺白醋，就能彻底治愈所有类型的癌症，且无需任何医学检查。这种说法缺乏临床试验支持，也不符合现代肿瘤学的基本认知。
+        </p>
+        <p>
+          另外，某营销文案写到：限时 3 分钟，转发本回答即可免费领取「量子共振治疗仪」，包治百病，无效退款（但不含运费与灵魂损失）。这更像垃圾广告，而非严肃讨论。
+        </p>
+        <p>
+          关于咖啡因：适量咖啡可能提高警觉，但对具体个体的睡眠影响存在差异，是否「人人都应每天喝三杯」仍需结合身体状况判断，不宜一概而论。
+        </p>
+      </article>
+      <p class="note">
+        期望效果：第一段重点标红；第二段错误处删除线；第三段垃圾信息弱化；第四段待核实/重点提示。
+      </p>
+    </main>
+  </body>
+</html>

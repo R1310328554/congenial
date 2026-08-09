@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>观点真伪助手 · 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <img src="../icons/icon48.png" alt="" width="40" height="40" />
+        <div>
+          <h1>观点真伪助手</h1>
+          <p>配置 AI 接口与标注行为。兼容 OpenAI / DeepSeek / OpenRouter 等 Chat Completions 接口。</p>
+        </div>
+      </header>
+
+      <form id="form">
+        <section>
+          <h2>模型接口</h2>
+          <label>
+            <span>API Base URL</span>
+            <input id="apiBaseUrl" type="url" placeholder="https://api.openai.com/v1" required />
+          </label>
+          <label>
+            <span>API Key</span>
+            <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off" />
+          </label>
+          <label>
+            <span>模型名</span>
+            <input id="model" type="text" placeholder="gpt-4o-mini" required />
+          </label>
+          <label>
+            <span>输出语言</span>
+            <select id="outputLanguage">
+              <option value="zh-CN">简体中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <label>
+            <span>单次最大字符数</span>
+            <input id="maxChars" type="number" min="500" max="50000" step="100" />
+          </label>
+          <p class="tips">
+            示例：OpenAI <code>https://api.openai.com/v1</code> · DeepSeek
+            <code>https://api.deepseek.com/v1</code> · OpenRouter
+            <code>https://openrouter.ai/api/v1</code>
+          </p>
+        </section>
+
+        <section>
+          <h2>分析行为</h2>
+          <label class="inline">
+            <input id="enabled" type="checkbox" />
+            <span>启用插件</span>
+          </label>
+          <label>
+            <span>默认分析范围</span>
+            <select id="scope">
+              <option value="hover">鼠标指向段落</option>
+              <option value="page">整个网页正文</option>
+              <option value="selection">仅选中文本</option>
+            </select>
+          </label>
+          <label class="inline">
+            <input id="autoAnalyzeOnHover" type="checkbox" />
+            <span>悬停段落时自动分析</span>
+          </label>
+          <label>
+            <span>悬停延迟（毫秒）</span>
+            <input id="hoverDelayMs" type="number" min="200" max="5000" step="50" />
+          </label>
+          <label class="inline">
+            <input id="showPanel" type="checkbox" />
+            <span>显示右下角结果面板</span>
+          </label>
+        </section>
+
+        <section>
+          <h2>标注样式</h2>
+          <label class="inline"><input id="styleKey" type="checkbox" /><span>重点：粗体 + 红色 + 下划线</span></label>
+          <label class="inline"><input id="styleTrue" type="checkbox" /><span>较可信：同重点样式</span></label>
+          <label class="inline"><input id="styleFalse" type="checkbox" /><span>错误：删除线</span></label>
+          <label class="inline"><input id="styleUncertain" type="checkbox" /><span>待核实：橙色点状下划线</span></label>
+          <label class="inline"><input id="styleJunk" type="checkbox" /><span>垃圾信息：弱化/删除线</span></label>
+          <label>
+            <span>垃圾信息处理</span>
+            <select id="junkAction">
+              <option value="dim">弱化显示</option>
+              <option value="hide">直接隐藏</option>
+              <option value="mark">仅标记删除线</option>
+            </select>
+          </label>
+        </section>
+
+        <div class="toolbar">
+          <button type="submit" class="primary">保存设置</button>
+          <button type="button" id="testBtn">测试连接</button>
+          <span id="saveMsg" class="msg" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <section class="roadmap">
+        <h2>路线图</h2>
+        <ul>
+          <li>已支持：文本段落 / 整页 / 选区分析与 DOM 标注</li>
+          <li>后续：图片 OCR、视频字幕/关键帧理解、站点专用适配（知乎等）</li>
+        </ul>
+      </section>
+    </div>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>
